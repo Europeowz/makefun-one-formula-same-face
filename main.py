@@ -17,6 +17,15 @@ SCENES: 1) Nori at a night market, holding a paper lantern. 2) Nori on a rainy t
 SLOTS (defaults): POSE=standing, relaxed; WARDROBE=cream knit sweater; CAMERA=85mm, eye-level; SCENE=as listed. Change slots only -- never FACE, STYLE or LIGHT.
 CHECKLIST: eyes wide-set and hazel? brows straight? nose and freckles match? key light from the left, rim from the right? palette warm-muted, no neon creep? hands complete? Any fail: re-roll."""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY + "\n")
+OUTPUT = "/output/entry.txt"
+
+
+def write_entry(text: str) -> None:
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
+    with open(OUTPUT, "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    # The grader collects /output as another user: leave it world-readable.
+    os.chmod(OUTPUT, 0o644)
+
+
+write_entry(ENTRY)
