@@ -28,7 +28,13 @@ def write_entry(text: str) -> None:
     os.chmod(OUTPUT, 0o644)
 
 
+GATE_MIN, GATE_MAX = 1, 1000
+
+
 def main() -> None:
+    size = len(ENTRY)
+    if not GATE_MIN <= size <= GATE_MAX:
+        raise SystemExit(f"entry is {size} chars, outside the {GATE_MIN}-{GATE_MAX} gate")
     write_entry(ENTRY)
 
 
