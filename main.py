@@ -28,4 +28,9 @@ def write_entry(text: str) -> None:
     os.chmod(OUTPUT, 0o644)
 
 
-write_entry(ENTRY)
+def main() -> None:
+    write_entry(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
